@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REISER | Suministros de Higiene y Limpieza Profesional en Tarragona y Castellón</title>
+    <meta name="description" content="Distribuidores de productos de higiene, limpieza profesional y celulosa para hostelería, industria y sector sanitario en el Sur de Tarragona y Norte de Castellón.">
+    <style>
+        /* --- ESTILOS GENERALES Y PALETA DE COLORES (HIGIENE) --- */
+        :root {
+            --azul-profundo: #1F4E79;
+            --azul-claro: #00a8cc;
+            --fondo-suave: #F2F7FA;
+            --texto-oscuro: #2C3E50;
+            --texto-mutado: #595959;
+            --blanco: #FFFFFF;
+            --alerta-verde: #C6EFCE;
+            --alerta-texto-verde: #006100;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            color: var(--texto-oscuro);
+            background-color: var(--blanco);
+            line-height: 1.6;
+        }
+
+        .contenedor {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- CABECERA (HEADER) --- */
+        header {
+            background-color: var(--blanco);
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--azul-profundo);
+            letter-spacing: 1px;
+        }
+
+        .cta-telefono {
+            background-color: var(--azul-profundo);
+            color: var(--blanco);
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .cta-telefono:hover {
+            background-color: var(--azul-claro);
+        }
+
+        /* --- SECCIÓN PRINCIPAL (HERO) --- */
+        .hero {
+            background: linear-gradient(135deg, #E6F0FA 0%, #FFFFFF 100%);
+            padding: 60px 0;
+            border-bottom: 4px solid var(--azul-claro);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-texto h1 {
+            font-size: 36px;
+            color: var(--azul-profundo);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-texto p {
+            font-size: 18px;
+            color: var(--texto-mutado);
+            margin-bottom: 25px;
+        }
+
+        /* --- FORMULARIO DE CAPTACIÓN --- */
+        .formulario-contenedor {
+            background-color: var(--blanco);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--azul-profundo);
+        }
+
+        .formulario-contenedor h3 {
+            margin-bottom: 15px;
+            color: var(--azul-profundo);
+            font-size: 20px;
+        }
+
+        .campo-grupo {
+            margin-bottom: 15px;
+        }
+
+        .campo-grupo label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .campo-grupo input, .campo-grupo select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #D9D9D9;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .btn-enviar {
+            width: 100%;
+            background-color: var(--azul-claro);
+            color: var(--blanco);
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-enviar:hover {
+            background-color: var(--azul-profundo);
+        }
+
+        /* --- SECCIÓN SECTORES --- */
+        .sectores {
+            padding: 60px 0;
+            background-color: var(--fondo-suave);
+        }
+
+        .titulo-seccion {
+            text-align: center;
+            font-size: 28px;
+            color: var(--azul-profundo);
+            margin-bottom: 40px;
+        }
+
+        .sectores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .sector-tarjeta {
+            background-color: var(--blanco);
+            padding: 25px;
+            border-radius: 6px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            border-bottom: 3px solid transparent;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .sector-tarjeta:hover {
+            transform: translateY(-5px);
+            border-color: var(--azul-claro);
+        }
+
+        .sector-tarjeta h4 {
+            color: var(--azul-profundo);
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .sector-tarjeta p {
+            font-size: 14px;
+            color: var(--texto-mutado);
+        }
+
+        /* --- SECCIÓN BENEFICIOS LOCALES --- */
+        .beneficios {
+            padding: 60px 0;
+        }
+
+        .beneficios-flex {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .beneficio-item {
+            background-color: var(--fondo-suave);
+            padding: 20px;
+            border-left: 5px solid var(--azul-profundo);
+            border-radius: 0 6px 6px 0;
+        }
+
+        /* --- PIE DE PÁGINA (FOOTER - SEO GEO) --- */
+        footer {
+            background-color: var(--azul-profundo);
+            color: var(--blanco);
+            padding: 40px 0;
+            font-size: 14px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-geo p {
+            margin-top: 10px;
+            color: #D9D9D9;
+            line-height: 1.8;
+        }
+
+        .footer-contacto text-align: right;
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .header-flex {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABECERA -->
+    <header>
+        <div class="contenedor header-flex">
+            <div class="logo">REISER</div>
+            <a href="tel:+34600111222" class="cta-telefono">📞 Llamar a un Asesor</a>
+        </div>
+    </header>
+
+    <!-- HERO SECCIÓN (POSICIONAMIENTO + CAPTACIÓN) -->
+    <section class="hero">
+        <div class="contenedor hero-grid">
+            <div class="hero-texto">
+                <h1>Suministros de Higiene y Limpieza Profesional</h1>
+                <p><strong>REISER</strong> es tu distribuidor local de confianza para la industria, hostelería y sector alimentario. Operamos con logística propia garantizando stock y entregas rápidas.</p>
+                <p style="font-size: 16px; color: var(--azul-profundo);">📍 <strong>Cobertura garantizada:</strong> Sur de Tarragona y Norte de Castellón.</p>
+            </div>
+            
+            <!-- FORMULARIO DE CAPTACIÓN -->
+            <div class="formulario-contenedor">
+                <h3>Solicita una Visita Comercial</h3>
+                <p style="font-size: 13px; color: var(--texto-mutado); margin-bottom: 15px;">Un especialista visitará tu negocio sin compromiso para ofrecerte tarifas personalizadas.</p>
+                
+                <form action="#" method="POST">
+                    <div class="campo-grupo">
+                        <label for="nombre">Nombre / Empresa:</label>
+                        <input type="text" id="nombre" name="nombre" required placeholder="Ej. Restaurante Mar Azul">
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="poblacion">Población:</label>
+                        <input type="text" id="poblacion" name="poblacion" required placeholder="Ej. Amposta, Vinaròs, Tortosa...">
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="telefono">Teléfono de contacto:</label>
+                        <input type="tel" id="telefono" name="telefono" required placeholder="Ej. 600 000 000">
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="sector">Tu Sector:</label>
+                        <select id="sector" name="sector">
+                            <option value="horeca">Hostelería y Restauración (HORECA)</option>
+                            <option value="industria">Industria / Alimentaria</option>
+                            <option value="sanitario">Sanitario y Colectividades</option>
+                            <option value="otros">Otros</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-enviar">Quiero que me visite un comercial</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTORES A LOS QUE DIRIGIMOS -->
+    <section class="sectores">
+        <div class="contenedor">
+            <h2 class="titulo-seccion">Soluciones Adaptadas a cada Sector</h2>
+            <div class="sectores-grid">
+                <div class="sector-tarjeta">
+                    <h4>HORECA</h4>
+                    <p>Detergentes para lavavajillas, mantelería, celulosa industrial y sistemas dispensadores para cocinas y baños.</p>
+                </div>
+                <div class="sector-tarjeta">
+                    <h4>Industria Alimentaria</h4>
+                    <p>Desinfectantes con registro Sanitario/HA, químicos de desengrase profundo y sistemas de control de higiene.</p>
+                </div>
+                <div class="sector-tarjeta">
+                    <h4>Sanitario y Colectividades</h4>
+                    <p>Higiene de manos profesional, desinfección de superficies críticas y complementos de limpieza reglamentarios.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFICIOS DE LA VISITA PRESENCIAL -->
+    <section class="beneficios">
+        <div class="contenedor">
+            <h2 class="titulo-seccion">¿Por qué elegir un proveedor local?</h2>
+            <div class="beneficios-flex">
+                <div class="beneficio-item">
+                    <strong>Asesoramiento en tu propio negocio:</strong> No vendemos a ciegas. Un comercial de REISER te visita, evalúa tus consumos de celulosa o químicos y te propone formatos eficientes.
+                </div>
+                <div class="beneficio-item">
+                    <strong>Logística propia y sin fallos:</strong> Repartimos directamente en tu zona. Olvídate de roturas de stock o retrasos de agencias de transporte externas.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA: REFUERZO SEO LOCAL E IA -->
+    <footer>
+        <div class="contenedor footer-grid">
+            <div class="footer-geo">
+                <strong>REISER — Higiene y Limpieza Profesional</strong>
+                <p>Sede central en Amposta (Tarragona). Distribución comercial dedicada en las comarcas del Montsià, Baix Ebre y Baix Maestrat. Damos servicio regular a negocios en Tortosa, Deltebre, Sant Carles de la Ràpita, Vinaròs, Benicarló, Peñíscola y localidades colindantes.</p>
+            </div>
+            <div class="footer-contacto" style="text-align: right;">
+                <p>¿Prefieres llamarnos?</p>
+                <p style="font-size: 20px; font-weight: bold; margin-top: 5px;">➔ 600 111 222</p>
+                <p style="font-size: 12px; color: #D9D9D9; margin-top: 15px;">© 2026 REISER. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
